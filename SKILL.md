@@ -27,7 +27,7 @@ The full normative text of every criterion (with definitions, exceptions, and no
 
 Run all four passes. No single pass is sufficient.
 
-1. **Automated scan.** axe-core (axe DevTools, `@axe-core/cli`, Playwright `@axe-core/playwright`), Lighthouse, or WAVE. Records the machine-detectable third. Zero violations here is the floor, not the ceiling.
+1. **Automated scan.** axe-core (axe DevTools, `@axe-core/cli`, Playwright `@axe-core/playwright`), Lighthouse, or WAVE. Records the machine-detectable third. Zero violations here is the floor, not the ceiling. If the project has no scanner installed, do not add one as a dependency - inject axe-core into the running page instead. Runnable snippets for a single page, a whole-sitemap run, and validating the harness before trusting its output: `references/running-axe.md`.
 2. **Keyboard-only pass.** Unplug the mouse. Tab through the entire flow: every interactive element reachable, visible focus ring at each stop, logical order, no trap, Esc closes overlays, focus not hidden behind sticky headers (2.4.11). Skip link works (2.4.1).
 3. **Contrast + zoom.** Text 4.5:1 (large text/UI 3:1) - 1.4.3 / 1.4.11. Reflow at 320px / 400% zoom with no horizontal scroll (1.4.10). Text-spacing overrides don't clip content (1.4.12).
 4. **Screen-reader / semantics pass.** VoiceOver, NVDA, or Orca. Correct headings, landmarks, list/button/link semantics; every image has meaningful or empty alt; every control has a programmatic label; dynamic changes announce via live regions (4.1.3). Semantic HTML first - ARIA only to fill gaps native elements cannot.
