@@ -28,6 +28,12 @@ git clone https://github.com/84emllc/claude-wcag-skill.git
 ln -sfn "$(pwd)/claude-wcag-skill" ~/.claude/skills/wcag-2.2-aa
 ```
 
+On Windows, `ln -sfn` in Git Bash silently falls back to copying instead of linking unless Developer Mode or an elevated shell grants symlink privileges — later edits to the clone won't show up under `~/.claude/skills`. Create a real link with a directory junction instead, which needs no special privileges:
+
+```powershell
+New-Item -ItemType Junction -Path "$HOME\.claude\skills\wcag-2.2-aa" -Target "$PWD\claude-wcag-skill"
+```
+
 The skill is then discoverable by its `name` and `description` frontmatter. No build step is required; the reference ships in the repo.
 
 ## Usage
